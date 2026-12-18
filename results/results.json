@@ -1,0 +1,926 @@
+{
+ "n_test": 600,
+ "n_labeled": 50,
+ "extraction": {
+  "rules": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 35,
+    "correct": 34,
+    "missed": 2,
+    "false": 1,
+    "precision": 0.9714285714285714,
+    "recall": 0.9444444444444444,
+    "p_ci": [
+     0.8546659090672867,
+     0.9949386386341464
+    ],
+    "r_ci": [
+     0.8185502589238879,
+     0.9846303362329331
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 36,
+    "correct": 35,
+    "false": 1,
+    "missed": 3,
+    "precision": 0.9722222222222222,
+    "recall": 0.9210526315789473,
+    "p_ci": [
+     0.8582996626496918,
+     0.9950797197044302
+    ],
+    "r_ci": [
+     0.792003210797347,
+     0.9727858986057349
+    ]
+   },
+   "fuel": {
+    "labeled": 23,
+    "claimed": 21,
+    "missed": 4,
+    "wrong": 3,
+    "correct": 16,
+    "false": 2,
+    "precision": 0.7619047619047619,
+    "recall": 0.6956521739130435,
+    "p_ci": [
+     0.5490841802765406,
+     0.8937214361088773
+    ],
+    "r_ci": [
+     0.4913387093942739,
+     0.8439617197902755
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 32,
+    "correct": 29,
+    "wrong": 3,
+    "missed": 14,
+    "precision": 0.90625,
+    "recall": 0.6304347826086957,
+    "p_ci": [
+     0.7578150066422117,
+     0.9675990373736805
+    ],
+    "r_ci": [
+     0.4859983314918479,
+     0.754764404856905
+    ]
+   },
+   "all": {
+    "labeled": 143,
+    "claimed": 124,
+    "correct": 114,
+    "missed": 23,
+    "wrong": 6,
+    "false": 4,
+    "precision": 0.9193548387096774,
+    "recall": 0.7972027972027972,
+    "p_ci": [
+     0.8578992198561806,
+     0.9556074947030864
+    ],
+    "r_ci": [
+     0.7239294161695328,
+     0.8549256221847211
+    ]
+   }
+  },
+  "qwen": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 37,
+    "correct": 36,
+    "false": 1,
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "p_ci": [
+     0.8617562156243666,
+     0.9952131489450925
+    ],
+    "r_ci": [
+     0.9035781695514236,
+     1.0
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 40,
+    "correct": 38,
+    "false": 2,
+    "precision": 0.95,
+    "recall": 1.0,
+    "p_ci": [
+     0.834958291820748,
+     0.9861796228538989
+    ],
+    "r_ci": [
+     0.90818706741616,
+     1.0
+    ]
+   },
+   "fuel": {
+    "labeled": 23,
+    "claimed": 22,
+    "missed": 1,
+    "wrong": 1,
+    "correct": 21,
+    "precision": 0.9545454545454546,
+    "recall": 0.9130434782608695,
+    "p_ci": [
+     0.7820151050048196,
+     0.9919307806988523
+    ],
+    "r_ci": [
+     0.7320359570190598,
+     0.9758205045927666
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 46,
+    "correct": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.9229238226702192,
+     1.0
+    ],
+    "r_ci": [
+     0.9229238226702192,
+     1.0
+    ]
+   },
+   "all": {
+    "labeled": 143,
+    "claimed": 145,
+    "correct": 141,
+    "missed": 1,
+    "wrong": 1,
+    "false": 3,
+    "precision": 0.9724137931034482,
+    "recall": 0.986013986013986,
+    "p_ci": [
+     0.9312203255117549,
+     0.9892212714611343
+    ],
+    "r_ci": [
+     0.9504420452891259,
+     0.9961561939019481
+    ]
+   }
+  },
+  "gemma": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 37,
+    "correct": 36,
+    "false": 1,
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "p_ci": [
+     0.8617562156243666,
+     0.9952131489450925
+    ],
+    "r_ci": [
+     0.9035781695514236,
+     1.0
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 40,
+    "correct": 38,
+    "false": 2,
+    "precision": 0.95,
+    "recall": 1.0,
+    "p_ci": [
+     0.834958291820748,
+     0.9861796228538989
+    ],
+    "r_ci": [
+     0.90818706741616,
+     1.0
+    ]
+   },
+   "fuel": {
+    "labeled": 23,
+    "claimed": 22,
+    "missed": 1,
+    "wrong": 1,
+    "correct": 21,
+    "precision": 0.9545454545454546,
+    "recall": 0.9130434782608695,
+    "p_ci": [
+     0.7820151050048196,
+     0.9919307806988523
+    ],
+    "r_ci": [
+     0.7320359570190598,
+     0.9758205045927666
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 46,
+    "correct": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.9229238226702192,
+     1.0
+    ],
+    "r_ci": [
+     0.9229238226702192,
+     1.0
+    ]
+   },
+   "all": {
+    "labeled": 143,
+    "claimed": 145,
+    "correct": 141,
+    "missed": 1,
+    "wrong": 1,
+    "false": 3,
+    "precision": 0.9724137931034482,
+    "recall": 0.986013986013986,
+    "p_ci": [
+     0.9312203255117549,
+     0.9892212714611343
+    ],
+    "r_ci": [
+     0.9504420452891259,
+     0.9961561939019481
+    ]
+   }
+  }
+ },
+ "extraction_audit": {
+  "rules": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 35,
+    "correct": 34,
+    "missed": 2,
+    "false": 1,
+    "precision": 0.9714285714285714,
+    "recall": 0.9444444444444444,
+    "p_ci": [
+     0.8546659090672867,
+     0.9949386386341464
+    ],
+    "r_ci": [
+     0.8185502589238879,
+     0.9846303362329331
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 36,
+    "correct": 35,
+    "false": 1,
+    "missed": 3,
+    "precision": 0.9722222222222222,
+    "recall": 0.9210526315789473,
+    "p_ci": [
+     0.8582996626496918,
+     0.9950797197044302
+    ],
+    "r_ci": [
+     0.792003210797347,
+     0.9727858986057349
+    ]
+   },
+   "fuel": {
+    "labeled": 22,
+    "claimed": 21,
+    "correct": 17,
+    "wrong": 2,
+    "false": 2,
+    "missed": 3,
+    "precision": 0.8095238095238095,
+    "recall": 0.7727272727272727,
+    "p_ci": [
+     0.599990134607267,
+     0.923325593848227
+    ],
+    "r_ci": [
+     0.5655964393704065,
+     0.8987710920517965
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 32,
+    "correct": 29,
+    "wrong": 3,
+    "missed": 14,
+    "precision": 0.90625,
+    "recall": 0.6304347826086957,
+    "p_ci": [
+     0.7578150066422117,
+     0.9675990373736805
+    ],
+    "r_ci": [
+     0.4859983314918479,
+     0.754764404856905
+    ]
+   },
+   "all": {
+    "labeled": 142,
+    "claimed": 124,
+    "correct": 115,
+    "wrong": 5,
+    "missed": 22,
+    "false": 4,
+    "precision": 0.9274193548387096,
+    "recall": 0.8098591549295775,
+    "p_ci": [
+     0.8678027990621775,
+     0.9613482753924599
+    ],
+    "r_ci": [
+     0.7374882824960024,
+     0.8659060850918463
+    ]
+   }
+  },
+  "qwen": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 37,
+    "correct": 36,
+    "false": 1,
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "p_ci": [
+     0.8617562156243666,
+     0.9952131489450925
+    ],
+    "r_ci": [
+     0.9035781695514236,
+     1.0
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 40,
+    "correct": 38,
+    "false": 2,
+    "precision": 0.95,
+    "recall": 1.0,
+    "p_ci": [
+     0.834958291820748,
+     0.9861796228538989
+    ],
+    "r_ci": [
+     0.90818706741616,
+     1.0
+    ]
+   },
+   "fuel": {
+    "labeled": 22,
+    "claimed": 22,
+    "correct": 22,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.8513404742740388,
+     1.0000000000000002
+    ],
+    "r_ci": [
+     0.8513404742740388,
+     1.0000000000000002
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 46,
+    "correct": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.9229238226702192,
+     1.0
+    ],
+    "r_ci": [
+     0.9229238226702192,
+     1.0
+    ]
+   },
+   "all": {
+    "labeled": 142,
+    "claimed": 145,
+    "correct": 142,
+    "false": 3,
+    "precision": 0.9793103448275862,
+    "recall": 1.0,
+    "p_ci": [
+     0.9409394849215631,
+     0.9929392156567698
+    ],
+    "r_ci": [
+     0.9736590931531194,
+     0.9999999999999998
+    ]
+   }
+  },
+  "gemma": {
+   "cylinders": {
+    "labeled": 36,
+    "claimed": 37,
+    "correct": 36,
+    "false": 1,
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "p_ci": [
+     0.8617562156243666,
+     0.9952131489450925
+    ],
+    "r_ci": [
+     0.9035781695514236,
+     1.0
+    ]
+   },
+   "drivetrain": {
+    "labeled": 38,
+    "claimed": 40,
+    "correct": 38,
+    "false": 2,
+    "precision": 0.95,
+    "recall": 1.0,
+    "p_ci": [
+     0.834958291820748,
+     0.9861796228538989
+    ],
+    "r_ci": [
+     0.90818706741616,
+     1.0
+    ]
+   },
+   "fuel": {
+    "labeled": 22,
+    "claimed": 22,
+    "correct": 22,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.8513404742740388,
+     1.0000000000000002
+    ],
+    "r_ci": [
+     0.8513404742740388,
+     1.0000000000000002
+    ]
+   },
+   "mileage": {
+    "labeled": 46,
+    "claimed": 46,
+    "correct": 46,
+    "precision": 1.0,
+    "recall": 1.0,
+    "p_ci": [
+     0.9229238226702192,
+     1.0
+    ],
+    "r_ci": [
+     0.9229238226702192,
+     1.0
+    ]
+   },
+   "all": {
+    "labeled": 142,
+    "claimed": 145,
+    "correct": 142,
+    "false": 3,
+    "precision": 0.9793103448275862,
+    "recall": 1.0,
+    "p_ci": [
+     0.9409394849215631,
+     0.9929392156567698
+    ],
+    "r_ci": [
+     0.9736590931531194,
+     0.9999999999999998
+    ]
+   }
+  }
+ },
+ "audit_n": 2,
+ "full_test": {
+  "rules": {
+   "none": 965,
+   "supported": 1268,
+   "contradicted": 62,
+   "manual": 105,
+   "by_field_contradicted": {
+    "cylinders": 8,
+    "drivetrain": 3,
+    "fuel": 21,
+    "mileage": 30
+   }
+  },
+  "qwen": {
+   "supported": 1558,
+   "none": 692,
+   "manual": 139,
+   "contradicted": 11,
+   "by_field_contradicted": {
+    "cylinders": 5,
+    "drivetrain": 3,
+    "fuel": 2,
+    "mileage": 1
+   }
+  },
+  "gemma": {
+   "supported": 1540,
+   "none": 707,
+   "manual": 141,
+   "contradicted": 12,
+   "by_field_contradicted": {
+    "cylinders": 7,
+    "drivetrain": 3,
+    "fuel": 0,
+    "mileage": 2
+   }
+  },
+  "gate": {
+   "supported": 1530,
+   "none": 678,
+   "manual": 184,
+   "contradicted": 8,
+   "by_field_contradicted": {
+    "cylinders": 5,
+    "drivetrain": 3,
+    "fuel": 0,
+    "mileage": 0
+   }
+  }
+ },
+ "agreement": {
+  "cylinders": {
+   "both_claim": 456,
+   "same": 456,
+   "one_only": 13,
+   "differ": 0
+  },
+  "drivetrain": {
+   "both_claim": 473,
+   "same": 473,
+   "one_only": 2,
+   "differ": 0
+  },
+  "fuel": {
+   "both_claim": 225,
+   "same": 222,
+   "one_only": 24,
+   "differ": 3
+  },
+  "mileage": {
+   "both_claim": 525,
+   "same": 523,
+   "one_only": 4,
+   "differ": 2
+  }
+ },
+ "seconds_median": {
+  "qwen": 13.065,
+  "gemma": 4.9
+ },
+ "seconds_mean": {
+  "qwen": 21.616666666666667,
+  "gemma": 4.72735
+ },
+ "model_errors": {
+  "qwen": 0,
+  "gemma": 0
+ },
+ "gate_on_labeled": {
+  "auto": 131,
+  "auto_correct": 129,
+  "none": 50,
+  "none_but_labeled": 1,
+  "manual": 15
+ },
+ "planted": {
+  "rules": {
+   "cylinders": {
+    "n": 31,
+    "contradicted": 20,
+    "none": 11
+   },
+   "drivetrain": {
+    "n": 30,
+    "contradicted": 30
+   },
+   "fuel": {
+    "n": 39,
+    "contradicted": 37,
+    "none": 2
+   },
+   "mileage": {
+    "n": 35,
+    "contradicted": 24,
+    "none": 11
+   }
+  },
+  "gemma": {
+   "cylinders": {
+    "n": 31,
+    "contradicted": 29,
+    "none": 2
+   },
+   "drivetrain": {
+    "n": 30,
+    "contradicted": 30
+   },
+   "fuel": {
+    "n": 39,
+    "contradicted": 32,
+    "none": 7
+   },
+   "mileage": {
+    "n": 35,
+    "contradicted": 35
+   }
+  },
+  "qwen": {
+   "cylinders": {
+    "n": 31,
+    "contradicted": 31
+   },
+   "drivetrain": {
+    "n": 30,
+    "contradicted": 29,
+    "supported": 1
+   },
+   "fuel": {
+    "n": 39,
+    "contradicted": 31,
+    "none": 8
+   },
+   "mileage": {
+    "n": 35,
+    "contradicted": 35
+   }
+  },
+  "gate": {
+   "cylinders": {
+    "n": 31,
+    "contradicted": 29,
+    "manual": 2
+   },
+   "drivetrain": {
+    "n": 30,
+    "contradicted": 29,
+    "manual": 1
+   },
+   "fuel": {
+    "n": 39,
+    "contradicted": 30,
+    "none": 6,
+    "manual": 3
+   },
+   "mileage": {
+    "n": 35,
+    "contradicted": 35
+   }
+  }
+ },
+ "planted_all": {
+  "rules": {
+   "cylinders": {
+    "n": 40,
+    "contradicted": 26,
+    "none": 14
+   },
+   "drivetrain": {
+    "n": 40,
+    "contradicted": 40
+   },
+   "fuel": {
+    "n": 40,
+    "contradicted": 37,
+    "none": 3
+   },
+   "mileage": {
+    "n": 40,
+    "contradicted": 28,
+    "none": 11,
+    "supported": 1
+   }
+  },
+  "gemma": {
+   "cylinders": {
+    "n": 40,
+    "contradicted": 33,
+    "supported": 5,
+    "none": 2
+   },
+   "drivetrain": {
+    "n": 40,
+    "contradicted": 35,
+    "supported": 5
+   },
+   "fuel": {
+    "n": 40,
+    "contradicted": 33,
+    "none": 7
+   },
+   "mileage": {
+    "n": 40,
+    "contradicted": 40
+   }
+  },
+  "qwen": {
+   "cylinders": {
+    "n": 40,
+    "contradicted": 38,
+    "supported": 2
+   },
+   "drivetrain": {
+    "n": 40,
+    "contradicted": 34,
+    "supported": 6
+   },
+   "fuel": {
+    "n": 40,
+    "contradicted": 32,
+    "none": 8
+   },
+   "mileage": {
+    "n": 40,
+    "contradicted": 39,
+    "supported": 1
+   }
+  },
+  "gate": {
+   "cylinders": {
+    "n": 40,
+    "contradicted": 33,
+    "manual": 5,
+    "supported": 2
+   },
+   "drivetrain": {
+    "n": 40,
+    "contradicted": 34,
+    "supported": 5,
+    "manual": 1
+   },
+   "fuel": {
+    "n": 40,
+    "contradicted": 31,
+    "none": 6,
+    "manual": 3
+   },
+   "mileage": {
+    "n": 40,
+    "contradicted": 39,
+    "manual": 1
+   }
+  }
+ },
+ "planted_n": {
+  "all": 160,
+  "clean": 135,
+  "by_field": {
+   "cylinders": 31,
+   "drivetrain": 30,
+   "fuel": 39,
+   "mileage": 35
+  }
+ },
+ "rules_repaired": {
+  "all_labeled": 143,
+  "all_claimed": 137,
+  "all_correct": 130,
+  "mileage_labeled": 46,
+  "mileage_claimed": 45,
+  "mileage_correct": 45,
+  "planted_caught": 122,
+  "planted_n": 135,
+  "conflicts": 40
+ },
+ "also_states_record": {
+  "rules": {
+   "alerts": 62,
+   "also_states_record": 40
+  },
+  "qwen": {
+   "alerts": 11,
+   "also_states_record": 2
+  },
+  "gemma": {
+   "alerts": 12,
+   "also_states_record": 1
+  },
+  "gate": {
+   "alerts": 8,
+   "also_states_record": 1
+  }
+ },
+ "mining": {
+  "seller_type": {
+   "dealer": {
+    "listings": 535,
+    "claims": 1600,
+    "alerts_any": 12,
+    "manual_any": 143,
+    "mileage_claim": 483,
+    "median_len": 2372
+   },
+   "owner": {
+    "listings": 65,
+    "claims": 108,
+    "alerts_any": 3,
+    "manual_any": 15,
+    "mileage_claim": 43,
+    "median_len": 571
+   }
+  },
+  "price": {
+   "15-30k": {
+    "listings": 192,
+    "claims": 579,
+    "alerts_any": 6,
+    "manual_any": 38,
+    "mileage_claim": 175,
+    "median_len": 2508
+   },
+   "30k+": {
+    "listings": 80,
+    "claims": 253,
+    "alerts_any": 2,
+    "manual_any": 14,
+    "mileage_claim": 74,
+    "median_len": 3223
+   },
+   "5-15k": {
+    "listings": 241,
+    "claims": 659,
+    "alerts_any": 6,
+    "manual_any": 73,
+    "mileage_claim": 209,
+    "median_len": 1605
+   },
+   "<5k": {
+    "listings": 87,
+    "claims": 217,
+    "alerts_any": 1,
+    "manual_any": 33,
+    "mileage_claim": 68,
+    "median_len": 2305
+   }
+  },
+  "age": {
+   "0-3y": {
+    "listings": 78,
+    "claims": 244,
+    "alerts_any": 0,
+    "manual_any": 22,
+    "mileage_claim": 75,
+    "median_len": 3890
+   },
+   "16y+": {
+    "listings": 101,
+    "claims": 253,
+    "alerts_any": 1,
+    "manual_any": 29,
+    "mileage_claim": 80,
+    "median_len": 1393
+   },
+   "4-8y": {
+    "listings": 186,
+    "claims": 550,
+    "alerts_any": 7,
+    "manual_any": 40,
+    "mileage_claim": 166,
+    "median_len": 2322
+   },
+   "9-15y": {
+    "listings": 235,
+    "claims": 661,
+    "alerts_any": 7,
+    "manual_any": 67,
+    "mileage_claim": 205,
+    "median_len": 1868
+   }
+  }
+ },
+ "claims_per_listing": {
+  "rules": 2.3916666666666666,
+  "qwen": 2.8466666666666667,
+  "gemma": 2.8216666666666668
+ },
+ "truth_missing": {
+  "cylinders": 68,
+  "drivetrain": 122,
+  "fuel": 25,
+  "mileage": 19
+ }
+}

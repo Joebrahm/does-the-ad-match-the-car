@@ -1,0 +1,15 @@
+\subsection{Limitations}
+\label{sec:limits}
+\textbf{Small hand-labeled sample, one labeler.} The blind evaluation covers \RES{n_labeled} listings and \RES{n_label_claims} labeled claims, judged by one person. The intervals in Table~\ref{tab:extraction} and Figure~\ref{fig:extraction} are wide, so differences between the two language models are not established, and the same holds for small differences from the rules on a single field.
+
+\input{review_limit}
+
+\textbf{The record is incomplete and can be wrong.} The decoder returned no value for \RES{truth_miss_cylinders} (cylinders), \RES{truth_miss_drivetrain} (drivetrain), \RES{truth_miss_fuel} (fuel) and \RES{truth_miss_mileage} (mileage, where we also dropped placeholder odometers) of the \RES{n_test} test listings, and those claims can only be sent to manual review. The VIN describes the car as built: a legitimate engine swap or a decoder error looks like a conflict.
+
+\textbf{Drivetrain is coarse.} We merge front- and rear-wheel drive into 2WD because the decoder often reports only ``4x2''. A seller who writes RWD on a front-wheel-drive car is therefore counted as correct.
+
+\textbf{Planted errors are cleaner than real ones.} They were created by editing claims that Gemma 4 had already read correctly, so Gemma 4's planted-error numbers are an upper bound, and real false claims may be phrased in ways our edits are not. The rule that removes flawed planted ads was written after seeing results.
+
+\textbf{Post-hoc choices.} The prompt gained one sentence after development-set inspection; the keyword baseline was tuned only on development data and then frozen, so it may be weaker than a baseline tuned with more effort; and the rule that ``gas'' is compatible with hybrid was added after seeing test alerts.
+
+\textbf{Scope.} One dataset, one country's listings, four claim types, and two local models run with a fixed prompt. Results could change with other models, prompts or Ollama versions.

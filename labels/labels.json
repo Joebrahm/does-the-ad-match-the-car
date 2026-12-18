@@ -1,0 +1,302 @@
+{
+ "test-0289": {
+  "cylinders": "6",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "139,165"
+ },
+ "test-0152": {
+  "mileage": "146,000",
+  "fuel": "unsure",
+  "cylinders": "unsure",
+  "drivetrain": "unsure"
+ },
+ "test-0293": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "148,138"
+ },
+ "test-0198": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "32305"
+ },
+ "test-0520": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "115433"
+ },
+ "test-0396": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "none"
+ },
+ "test-0591": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "electric",
+  "mileage": "22932"
+ },
+ "test-0565": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "59711"
+ },
+ "test-0183": {
+  "cylinders": "4",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "180000"
+ },
+ "test-0030": {
+  "cylinders": "4",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "104044"
+ },
+ "test-0206": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "unsure"
+ },
+ "test-0102": {
+  "cylinders": "4",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "10188"
+ },
+ "test-0015": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "100653"
+ },
+ "test-0453": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "129853"
+ },
+ "test-0292": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "79376"
+ },
+ "test-0129": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "120325"
+ },
+ "test-0341": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "hybrid",
+  "mileage": "96016"
+ },
+ "test-0040": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "114000"
+ },
+ "test-0199": {
+  "cylinders": "4",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "103000"
+ },
+ "test-0221": {
+  "cylinders": "8",
+  "drivetrain": "2WD",
+  "fuel": "none",
+  "mileage": "99600"
+ },
+ "test-0279": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "112296"
+ },
+ "test-0326": {
+  "cylinders": "8",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "147000"
+ },
+ "test-0540": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "174900"
+ },
+ "test-0013": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "142000"
+ },
+ "test-0154": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "156000"
+ },
+ "test-0338": {
+  "cylinders": "4",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "152259"
+ },
+ "test-0548": {
+  "cylinders": "8",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "183744"
+ },
+ "test-0268": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "diesel",
+  "mileage": "114922"
+ },
+ "test-0244": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "69112"
+ },
+ "test-0590": {
+  "cylinders": "6",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "234144"
+ },
+ "test-0131": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "27501"
+ },
+ "test-0151": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "73000"
+ },
+ "test-0091": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "43746"
+ },
+ "test-0005": {
+  "cylinders": "6",
+  "drivetrain": "2WD",
+  "fuel": "gas",
+  "mileage": "97010"
+ },
+ "test-0276": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "110267"
+ },
+ "test-0365": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "diesel",
+  "mileage": "160000"
+ },
+ "test-0522": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "155000"
+ },
+ "test-0408": {
+  "cylinders": "4",
+  "drivetrain": "2WD",
+  "fuel": "none",
+  "mileage": "58208"
+ },
+ "test-0496": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "none"
+ },
+ "test-0032": {
+  "cylinders": "8",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "59895"
+ },
+ "test-0366": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "111151"
+ },
+ "test-0461": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "gas",
+  "mileage": "115798"
+ },
+ "test-0177": {
+  "cylinders": "6",
+  "drivetrain": "2WD",
+  "fuel": "none",
+  "mileage": "140000"
+ },
+ "test-0416": {
+  "cylinders": "6",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "273199"
+ },
+ "test-0201": {
+  "cylinders": "none",
+  "drivetrain": "4WD/AWD",
+  "fuel": "diesel",
+  "mileage": "27000"
+ },
+ "test-0060": {
+  "cylinders": "4",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "85968"
+ },
+ "test-0277": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "92176"
+ },
+ "test-0456": {
+  "cylinders": "none",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "none"
+ },
+ "test-0334": {
+  "cylinders": "8",
+  "drivetrain": "none",
+  "fuel": "none",
+  "mileage": "14"
+ },
+ "test-0409": {
+  "cylinders": "4",
+  "drivetrain": "4WD/AWD",
+  "fuel": "none",
+  "mileage": "32613"
+ }
+}

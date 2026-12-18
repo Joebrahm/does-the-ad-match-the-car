@@ -1,0 +1,44 @@
+{
+ "rules": {
+  "alerts": 62,
+  "real": 4,
+  "ad_right": 3,
+  "not_claim": 55,
+  "unsure": 0,
+  "precision": 0.[vin],
+  "pooled_recall": 0.6666666666666666,
+  "p_ci": null
+ },
+ "qwen": {
+  "alerts": 11,
+  "real": 4,
+  "ad_right": 4,
+  "not_claim": 3,
+  "unsure": 0,
+  "precision": 0.[vin],
+  "pooled_recall": 0.6666666666666666,
+  "p_ci": null
+ },
+ "gemma": {
+  "alerts": 12,
+  "real": 5,
+  "ad_right": 4,
+  "not_claim": 3,
+  "unsure": 0,
+  "precision": 0.4166666666666667,
+  "pooled_recall": 0.8333333333333334,
+  "p_ci": null
+ },
+ "gate": {
+  "alerts": 8,
+  "real": 4,
+  "ad_right": 4,
+  "not_claim": 0,
+  "unsure": 0,
+  "precision": 0.5,
+  "pooled_recall": 0.6666666666666666,
+  "p_ci": null
+ },
+ "pool_real": 6,
+ "pool_total": 69
+}

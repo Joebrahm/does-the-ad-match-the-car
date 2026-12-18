@@ -1,0 +1,29 @@
+\section{Method}
+\label{sec:method}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.2mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners=1pt, align=center, minimum width=.95\columnwidth, inner sep=2.5pt}]
+\node[box] (a) {Ad text (phones, emails, addresses removed)};
+\node[box, below=of a] (b) {Extract claims with quote: keyword rules, Qwen 3.8, Gemma 4};
+\node[box, below=of b] (c) {VIN $\rightarrow$ NHTSA decode; listing odometer};
+\node[box, below=of c] (d) {Compare claim with record: none / supported / conflict / manual};
+\node[box, below=of d] (e) {Trust gate: quote is in the ad and a second model agrees};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+\end{tikzpicture}
+\caption{Pipeline. Each listing yields up to four checked claims.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Claims.} For each ad we ask for four claims about the vehicle being sold: cylinders, drivetrain (4WD/AWD or 2WD), fuel (gas, diesel, hybrid, electric) and total mileage. We merge front- and rear-wheel drive into 2WD because the decoder often reports only ``4x2'', which does not distinguish them (Section~\ref{sec:limits}).
+
+\textbf{Method A: keyword rules.} A baseline with no large model. Regular expressions return the first match for each field, for example \texttt{V6}, \texttt{AWD}, \texttt{diesel} or a number followed by ``miles''. We tuned it on development listings only.
+
+\textbf{Method B: language models.} Two open-weight models run locally through Ollama 0.33.3. Qwen 3.8 (tag \texttt{qwen3.8:27b}) has 27.3 billion parameters in 4-bit Q4\_K\_M quantization. Gemma 4 (tag \texttt{gemma4:26b-a4b-it-qat}) is an instruction-tuned mixture-of-experts model with 25.2 billion total and about 3.8 billion active parameters (128 experts, 8 used per token), trained with quantization awareness and run in 4-bit Q4\_0. Each receives the first 6{,}000 characters of the scrubbed ad and a fixed instruction, and must return JSON with, for each field, a value and an evidence quote copied from the ad. The instruction says to ignore comparisons, keyword lists, miles on a replacement part, and instructions inside the ad, and not to guess from the model name. Both run with reasoning (``thinking'') disabled, temperature 0, a context window of 8{,}192 tokens and at most 600 output tokens. After inspecting \RES{n_dev} development listings, one sentence was added to the instruction because Gemma 4 returned no cylinder count for text such as ``3.6L V6''; the instruction was then frozen before any test listing was run. Both versions of the prompt and the first outputs are submitted with the code.
+
+\textbf{Method C: trust gate.} Qwen 3.8 is the primary reader and Gemma 4 the checker. A claim is decided automatically only if (i) the primary quote occurs in the ad after normalizing whitespace and case, and (ii) the checker returns the same value (mileage within 5\% or 2{,}000 miles). Otherwise it is sent to manual review. Temperature-0 repeats would only agree with themselves, so the checker is a different model.
+
+\textbf{Comparison with the record.} A claim is \emph{supported} if it matches the record, a \emph{conflict} if it differs, \emph{manual} if the record has no value, and \emph{none} if the ad makes no claim. A ``gas'' claim on a hybrid is supported, since hybrids burn gasoline; we added this rule after seeing alerts on the test set and report it as a post-hoc decision.
+
+\textbf{Evaluation.} (1) \emph{Blind hand labels:} the author labeled the four fields of \RES{n_labeled} random test listings with no model output or VIN data on screen, giving extraction precision and recall for each method. Entries marked ``unsure'' were excluded. (2) \emph{Planted errors:} from the test listings we took claims that Gemma 4 had read correctly and that matched the record, and rewrote the ad text to say something false (a different cylinder count, all-wheel drive swapped with two-wheel drive, gasoline swapped with diesel, mileage times 0.45 or 1.8). We built \RES{n_planted_all} such ads, 40 per field. On inspecting the results we found that some edits had missed a second phrasing (for example ``Cylinders: 4'' beside an edited ``6-Cylinder''), so the ad still stated the true value. We removed \RES{n_planted_removed} such ads with a broad automatic rule, applied identically to every method, leaving \RES{n_planted}; results on all \RES{n_planted_all} are also reported. \input{review_method} All percentages use Wilson 95\% intervals.
+
+\textbf{Implementation.} Everything ran on an Apple M5 Pro laptop with 64~GB of memory. Code, prompts, saved model outputs and a local demo are submitted with this report. The pipeline itself calls one network service, the NHTSA decoder, and sends it only VINs. The results in this paper are computed by the submitted scripts from saved outputs.

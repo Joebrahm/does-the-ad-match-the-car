@@ -1,0 +1,85 @@
+\subsection{Extraction accuracy (RQ1)}
+Table~\ref{tab:extraction} and Figure~\ref{fig:extraction} score each reader against the blind hand labels. On the \RES{n_label_claims} claims that are present in the labeled ads, the keyword rules reach an overall precision of \RES{ext_rules_all_p} and a recall of \RES{ext_rules_all_r}. Qwen 3.8 and Gemma 4 reach \RES{ext_qwen_all_p} and \RES{ext_qwen_all_r}, and their per-field scores are identical on this sample. The 95\% intervals for overall recall do not overlap (Figure~\ref{fig:extraction}); the intervals for overall precision do.
+
+The gap comes from two fields. For mileage the rules find a claim in only \RES{ext_rules_mileage_r} of the ads that state one. Looking at the misses, most are formatting rather than language: many ads have lost their line breaks, so words run together (``AltimaOdometer: 79376''), and others use a ``Miles:'' label our patterns did not include. For fuel the rules reach a recall of \RES{ext_rules_fuel_r} and a precision of \RES{ext_rules_fuel_p}: they miss claims and also read dealer text such as a ``diesel specialists'' banner as the vehicle's fuel. On the labeled ads, cylinders and drivetrain are easy for every method.
+
+\textbf{Sensitivity to the baseline.} As a sensitivity check, written \emph{after} seeing these test misses and therefore not a fair baseline, we repaired only the mileage pattern. Mileage recall rises to \RES{rep_mileage_r}, overall precision and recall to \RES{rep_all_p} and \RES{rep_all_r}, and planted errors caught to \RES{rep_planted} of \RES{n_planted} (\RES{rep_planted_pct}). The repaired rules raise \RES{rep_conflicts} conflicts on the test set. A large part of the mileage advantage of the models can therefore be recovered with pattern work, provided someone has first seen the failures. The models did not need that step.
+
+\begin{table}[t]
+\caption{Extraction against the blind hand labels (precision P, recall R), \RES{n_labeled} listings.}
+\label{tab:extraction}
+\centering\small
+\input{tables/extraction}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_extraction.pdf}
+\caption{Extraction precision and recall by field with 95\% Wilson intervals. Qwen 3.8 and Gemma 4 coincide in every field on this sample. The sample is small, so the intervals are wide.}
+\label{fig:extraction}
+\end{figure*}
+
+\textbf{Label audit.} We compared every labeled claim on which both models disagreed with the label. Two looked questionable on re-reading: in one ad the text says ``FUEL: Diesel'' but the label says gas, and in another the label records gas for an ad that only says ``EcoBoost''. We did not change the labels; Table~\ref{tab:extraction} uses them as given. If both were corrected, overall precision and recall would be \RES{aud_rules_p} and \RES{aud_rules_r} for the rules and \RES{aud_qwen_p} and \RES{aud_qwen_r} for each model, so the conclusion does not depend on them.
+
+\subsection{Conflicts on the full test set (RQ2)}
+We applied every method to all \RES{n_test} test listings, \RES{n_claim_slots} claim slots in all. Table~\ref{tab:alerts} counts the conflicts each one raised. The keyword rules raise \RES{full_rules_contradicted}, \RES{rules_fm_share} of them on fuel and mileage, the two fields where their extraction is weakest. Qwen 3.8 raises \RES{full_qwen_contradicted} and Gemma 4 \RES{full_gemma_contradicted}. The gated combination raises \RES{full_gate_contradicted} and sends \RES{gate_manual_share} of the \RES{gate_claims} claims it read to manual review. The two models agree on the value in \RES{agree_same} of the \RES{agree_both} claims that both found, and a further \RES{agree_one_only} claims were found by only one of them.
+
+\begin{table}[t]
+\caption{Conflicts raised on the \RES{n_test} test listings, by field. ``Record missing'' counts listings where the VIN decode gave no value.}
+\label{tab:alerts}
+\centering\small
+\input{tables/alerts}
+\end{table}
+
+\subsection{Alert Precision (RQ2, continued)}
+\input{review_prose}
+
+\subsection{Planted errors (RQ3)}
+\label{sec:planted}
+\input{planted_prose}
+
+\subsection{Failure Cases}
+\begin{itemize}
+\item \textbf{Overriding the text with car knowledge.} A planted ad for a Nissan Altima read ``Drive Train:4x4''. Qwen 3.8 quoted exactly that and returned 2WD, so the false claim passed as true. Gemma 4 returned 4WD, the two disagreed, and the gate sent the claim to review.
+\item \textbf{Guessing against the instruction.} Both models read the trim names ``4MATIC'' and ``sDrive28i'' as drivetrain claims, and Gemma 4 read ``2.0L'' as a claim of four cylinders, although the prompt says not to infer from names.
+\item \textbf{Missing a plain claim.} With the first version of the prompt, Gemma 4 often returned no cylinder count for spec lines such as ``3.6L V6''.
+\item \textbf{One value for a contradictory ad.} When an ad states two different values, the schema keeps only one (Section~\ref{sec:planted}).
+\end{itemize}
+The keyword rules fail differently: they miss unlisted phrasings silently, and they take the first match even when it is dealer text or a comparison. A check that the returned value can be found in the returned quote would catch the first failure above at no cost; we have not evaluated it.
+
+\subsection{Trust gate (RQ4)}
+On the \RES{n_labeled} labeled listings the gate decided \RES{gate_auto} claims automatically; \RES{gate_auto_correct} of them were extracted correctly (\RES{gate_auto_acc}, 95\% interval \RES{gate_auto_ci}), and it sent \RES{gate_manual} claims to review. Qwen 3.8 on its own, without the gate, had a precision of \RES{ext_qwen_all_p}, so on this sample the gate removes some errors but the improvement is within the uncertainty. Its larger effect is on the alert list: it raises \RES{full_gate_contradicted} conflicts where Qwen 3.8 alone raises \RES{full_qwen_contradicted} and the rules raise \RES{full_rules_contradicted}.
+
+\subsection{Cost}
+Table~\ref{tab:timing} gives the time per listing on the laptop, measured with each model running alone on the same \RES{timing_n} development listings (timings during the main runs are not used because other jobs shared the GPU). Qwen 3.8 is about \RES{ratio_time} times slower than Gemma 4. At the measured means, \num{1000} listings take about \RES{per1000_qwen_min} minutes with Qwen 3.8 and \RES{per1000_gemma_min} minutes with Gemma 4; the gate needs both.
+
+\begin{table}[t]
+\caption{Seconds per listing, each model alone (Apple M5 Pro, 64~GB), and failed calls on the test set.}
+\label{tab:timing}
+\centering\small
+\input{tables/timing}
+\end{table}
+
+\subsection{Listing Subgroups}
+Tables~\ref{tab:seller} and~\ref{tab:price} split the test listings by seller type, price and vehicle age. Dealer ads are longer (median \RES{mine_dealer_len} characters against \RES{mine_owner_len} for private sellers) and state more claims (\RES{mine_dealer_claims} per ad against \RES{mine_owner_claims}). The share of listings that needed review is similar for the two groups (\RES{mine_dealer_manual} for dealers and \RES{mine_owner_manual} for private sellers). Only \RES{alert_listings} listings had a conflict from either model, so we do not read differences in the alert columns as effects.
+
+\begin{table}[t]
+\caption{Test listings by seller type. ``Needs review'': at least one gated claim sent to review. ``Alert'': at least one conflict from Qwen 3.8 or Gemma 4.}
+\label{tab:seller}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/mining_seller}
+\end{table}
+
+\begin{table}[t]
+\caption{Test listings by price (top) and vehicle age (bottom).}
+\label{tab:price}
+\centering\small
+\input{tables/mining_price}
+
+\vspace{4pt}
+\input{tables/mining_age}
+\end{table}
+
+\subsection{An Agent as Research Assistant}
+\label{sec:agent}
+We tried the idea-generation stage of the AI Scientist-v2~\cite{yamada2025aiscientistv2} on this topic, using Qwen 3.8 as its model and a topic description of the dataset, the compute budget and the question. We changed the model list to include our model and gave the client a placeholder key because the local server ignores it. The script printed no ideas in a 40-minute limit; it was sharing the machine with the experiments above and had no literature search key, and we did not find the cause. We stopped it, and it had no influence on this study.

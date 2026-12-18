@@ -1,0 +1,9 @@
+\section{Data}
+\label{sec:data}
+\textbf{Listings.} We use a public Kaggle dataset of Craigslist vehicle listings released under CC0~\cite{reese2020craigslist}. It has \RES{n_rows} rows. We keep listings whose VIN has 17 valid characters and a correct check digit and whose description exceeds 200 characters, which leaves \RES{n_unique_vin} unique VINs. Dropping repeat VINs and near-duplicate descriptions (the same first 300 letters) leaves \RES{n_eligible} listings, from which we draw, with a fixed seed, \RES{n_dev} development and \RES{n_test} test listings.
+
+\textbf{Privacy.} Descriptions contain phone numbers, emails, links and street addresses. We replace them with placeholders before any model reads the text, and the submitted code package contains no raw listings.
+
+\textbf{Official record.} Each VIN is decoded with the NHTSA vPIC batch service~\cite{nhtsa_vpic}. The decoded fields give the factory cylinder count, drive type and fuel type. Decoded values are missing for some fields (Section~\ref{sec:limits}). Mileage has no VIN record, so we compare it with the listing's odometer field and ignore values that look like placeholders (below 1{,}000 or entries such as 1234).
+
+\textbf{Form fields are not independent.} In a sample of 500 listings the structured model year agreed with the decoded year in 500 of 500 cases and the drive type in all but 3 of 325, which suggests the form fields are filled in from the VIN. We therefore check the free-text description, which is the only place a seller can say something different.

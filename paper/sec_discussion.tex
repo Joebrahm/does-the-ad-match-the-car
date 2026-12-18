@@ -1,0 +1,12 @@
+\section{Discussion}
+\textbf{Contribution of the language models.} The gain over keyword rules on this task comes from reading the text. Cylinders and drivetrain appear in spec lines that simple patterns handle well. The rules fail mainly on mileage and fuel type: run-together text and unexpected labels hide mileage, and dealer text about other vehicles and services misleads them on fuel. The models read through both without pattern work on those fields, although much of the mileage gap can be closed by repairing patterns once the failures are known. A practical system could run rules first and call a model only for the fields where rules are weak.
+
+\textbf{False alarms.} The difference between methods is largest here, and it matters because an alert accuses a seller. Only \RES{rev_rules_frac} rule alerts were real, so acting on the rule output would mostly accuse sellers wrongly, while \RES{rev_gate_frac} gate alerts were real and none was a misreading. Once reading is reliable, the remaining errors sit in the record it is compared with, which a better language model cannot fix.
+
+\textbf{Comparison rules.} Three decisions about what counts as a conflict shape the alert list: merging front- and rear-wheel drive, ignoring placeholder odometer values, and accepting ``gas'' for a hybrid. All three depend on how the official record encodes a car, and the hybrid rule was found only by looking at outputs.
+
+\textbf{Shared errors.} The two models agree on almost every value they both read, and on the labeled sample they make nearly the same mistakes, such as reading a trim name (``4MATIC'', ``sDrive28i'') as a drivetrain claim against the instruction not to guess. A checker that shares the primary reader's habits cannot catch those errors. The gate is therefore most useful against reading slips by one model, not against errors both make.
+
+\textbf{Manual review.} The gate reduces the question of whether a model is right to a narrower one: which claims lack a verbatim quote or a second opinion. Those go to review; the rest are decided. Whether this is worth running two models depends on the cost of a wrong automatic decision compared with the extra compute (Table~\ref{tab:timing}).
+
+\textbf{Future work.} A larger labeled sample with two annotators, a checker from a different model family or a rule-based checker, separate front- and rear-wheel drive where the decoder allows it, and extraction of claims about title status or accident history, which the VIN decode cannot verify and would need another record.

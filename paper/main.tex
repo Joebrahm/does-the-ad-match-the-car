@@ -1,0 +1,45 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.9]
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\input{macros}
+\begin{document}
+\title{Does the Ad Match the Car? Checking Used Car Listing Claims Against VIN Records with Local Language Models}
+\author{\IEEEauthorblockN{Joeb Rahman}
+\IEEEauthorblockA{Indiana University Bloomington\\
+CSCI-B 365 Make-Up Project, December 2026}}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\begin{IEEEkeywords}
+claim verification, information extraction, language models, data mining, trust calibration
+\end{IEEEkeywords}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_data}
+\input{sec_method}
+\input{sec_results}
+\input{sec_discussion}
+\input{sec_limits}
+\input{sec_conclusion}
+
+\section*{Disclosure of AI Use}
+\input{sec_ai}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

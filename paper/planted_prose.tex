@@ -1,0 +1,17 @@
+Real conflicts are too rare to show how many each method would miss, so we measure this with the \RES{n_planted} valid planted errors (Table~\ref{tab:planted}, Figure~\ref{fig:planted}). The keyword rules catch \RES{pl_rules_contradicted} (\RES{pl_rules_pct}, 95\% interval \RES{pl_rules_ci}). Qwen 3.8 catches \RES{pl_qwen_contradicted} (\RES{pl_qwen_pct}, \RES{pl_qwen_ci}) and Gemma 4 \RES{pl_gemma_contradicted} (\RES{pl_gemma_pct}, \RES{pl_gemma_ci}). The gate flags \RES{pl_gate_contradicted} (\RES{pl_gate_pct}) automatically and sends a further \RES{pl_gate_manual} to review. The rules' misses are almost all silent: they did not read the claim at all (\RES{pl_rules_none} ads), mostly for cylinders and mileage, so nobody would be asked to look.
+
+\textbf{What the removed ads showed.} On all \RES{n_planted_all} ads, before filtering, Qwen 3.8 ``accepted'' \RES{plall_qwen_accepted} planted claims and Gemma 4 \RES{plall_gemma_accepted}; on the \RES{n_planted} valid ads the counts are \RES{pl_qwen_supported} and \RES{pl_gemma_supported}. In the removed cases the model had usually quoted a second, unedited statement in the same ad. This matters for real listings too: an ad that contradicts itself is read as whichever statement the model reaches first, and a one-value-per-field schema hides the conflict. A better schema would return every value stated for a field.
+
+\begin{table*}[t]
+\caption{Planted false claims flagged as conflicts, by field, on the \RES{n_planted} valid ads. ``Review'', ``Not read'' and ``Accepted'' count the remaining outcomes.}
+\label{tab:planted}
+\centering\small
+\input{tables/planted}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_planted.pdf}
+\caption{What happens to each planted false claim.}
+\label{fig:planted}
+\end{figure}

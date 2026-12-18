@@ -1,0 +1,12 @@
+\section{Introduction}
+A used car listing mixes structured fields with a free-text description. The description is where sellers state the engine, the drivetrain, the fuel and the mileage in their own words, and errors and exaggerations can appear there. A buyer, a marketplace or a lender who wants to verify these claims at scale has to read them first. The vehicle identification number (VIN) offers an independent record: the U.S.\ National Highway Traffic Safety Administration (NHTSA) publishes a free decoder that returns the factory engine, drivetrain and fuel type for a VIN~\cite{nhtsa_vpic}.
+
+Many deployments of language models share this structure: free text must be reconciled with a trusted system of record. Accuracy matters, and so does knowing \emph{which outputs can be accepted without human review}. We study both on public listings.
+
+\textbf{Research questions.}
+\textbf{RQ1} Do language models extract vehicle claims from ad text more accurately than keyword rules?
+\textbf{RQ2} Do they raise fewer false alarms when claims are compared with the VIN record?
+\textbf{RQ3} How many planted false claims does each method catch, and how many does it miss silently?
+\textbf{RQ4} Can a simple trust gate (a verbatim quote plus agreement of a second model) separate alerts that can be accepted from alerts that need review?
+
+\textbf{Contributions.} (i) A reproducible pipeline that joins listings to VIN records and compares keyword rules, two local large language models, Qwen 3.8 (27.3B parameters) and Gemma 4 (26B-A4B mixture of experts), and a gated combination. (ii) An evaluation using \RES{review_contrib}. (iii) A failure analysis with concrete examples. (iv) Code, prompts and saved model outputs, and a local demo. The studied models are open-weight and run on one laptop.

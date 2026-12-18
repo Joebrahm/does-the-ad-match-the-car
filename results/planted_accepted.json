@@ -1,0 +1,168 @@
+{
+ "qwen": {
+  "counts": {
+   "quote_in_ad": 9
+  },
+  "examples": [
+   {
+    "id": "plant-test-0066-cylinders",
+    "field": "cylinders",
+    "planted": 6,
+    "read": 4,
+    "quote": "Cylinders: 4",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0599-cylinders",
+    "field": "cylinders",
+    "planted": 6,
+    "read": 4,
+    "quote": "Cylinders: 4",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0176-drivetrain",
+    "field": "drivetrain",
+    "planted": "4WD/AWD",
+    "read": "2WD",
+    "quote": "Drivetrain: FWD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0499-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "Drivetrain: 4WD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0230-drivetrain",
+    "field": "drivetrain",
+    "planted": "4WD/AWD",
+    "read": "2WD",
+    "quote": "Drive Train:4x4",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0366-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "AWD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0515-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "Drivetrain :  4wd",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0347-drivetrain",
+    "field": "drivetrain",
+    "planted": "4WD/AWD",
+    "read": "2WD",
+    "quote": "FWD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0010-mileage",
+    "field": "mileage",
+    "planted": 167414,
+    "read": 93008,
+    "quote": "Odometer: 93008 miles",
+    "kind": "quote_in_ad"
+   }
+  ]
+ },
+ "gemma": {
+  "counts": {
+   "quote_in_ad": 10
+  },
+  "examples": [
+   {
+    "id": "plant-test-0180-cylinders",
+    "field": "cylinders",
+    "planted": 6,
+    "read": 8,
+    "quote": "8  Cyl",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0379-cylinders",
+    "field": "cylinders",
+    "planted": 4,
+    "read": 6,
+    "quote": "V6, i-VTEC, 3.5 Liter",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0066-cylinders",
+    "field": "cylinders",
+    "planted": 6,
+    "read": 4,
+    "quote": "Cylinders: 4",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0599-cylinders",
+    "field": "cylinders",
+    "planted": 6,
+    "read": 4,
+    "quote": "Cylinders: 4",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0412-cylinders",
+    "field": "cylinders",
+    "planted": 4,
+    "read": 8,
+    "quote": "Engine, Duramax 6.6L Turbo-Diesel V4 8  Cyl",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0176-drivetrain",
+    "field": "drivetrain",
+    "planted": "4WD/AWD",
+    "read": "2WD",
+    "quote": "Drivetrain: FWD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0499-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "Drivetrain: 4WD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0366-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "AWD",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0515-drivetrain",
+    "field": "drivetrain",
+    "planted": "2WD",
+    "read": "4WD/AWD",
+    "quote": "Drivetrain :  4wd",
+    "kind": "quote_in_ad"
+   },
+   {
+    "id": "plant-test-0347-drivetrain",
+    "field": "drivetrain",
+    "planted": "4WD/AWD",
+    "read": "2WD",
+    "quote": "FWD",
+    "kind": "quote_in_ad"
+   }
+  ]
+ }
+}

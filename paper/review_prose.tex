@@ -1,0 +1,15 @@
+Of the \RES{full_rules_contradicted} conflicts raised by the keyword rules, both models read a value that matches the record in \RES{cor_match} cases, neither model finds any claim in \RES{cor_noclaim}, both also report a conflict in \RES{cor_both}, and the remaining \RES{cor_mixed} are mixed. The models' reading is not ground truth, but the first two groups are what a misread by the rules looks like.
+
+A second check uses no model and no judgement: whether the ad behind an alert \emph{also} states the value on the record, found with the broad patterns used to filter planted ads. This is true for \RES{also_rules} of the \RES{full_rules_contradicted} rule alerts, \RES{also_qwen} of \RES{full_qwen_contradicted} for Qwen 3.8, \RES{also_gemma} of \RES{full_gemma_contradicted} for Gemma 4 and \RES{also_gate} of \RES{full_gate_contradicted} for the gate. Such an alert reflects either a misreading or an advertisement that contradicts itself, and needs human review before the seller is judged wrong. The patterns are deliberately broad and can match unrelated text, so these counts serve only as a screen.
+
+The author then judged all \RES{pool_total} distinct alerts with the raising method hidden (Table~\ref{tab:review}); \RES{pool_real} were real conflicts. Alert precision was \RES{rev_rules_frac} for the rules (\RES{rev_rules_p}, 95\% interval \RES{rev_rules_ci}), \RES{rev_qwen_frac} for Qwen 3.8 (\RES{rev_qwen_p}), \RES{rev_gemma_frac} for Gemma 4 (\RES{rev_gemma_p}) and \RES{rev_gate_frac} for the gate (\RES{rev_gate_p}, \RES{rev_gate_ci}). Of the rule alerts, \RES{rev_rules_not_claim} were not claims about the car at all, mostly dealer keyword lists, warranty mileage and price or stock numbers read as mileage. Pooled recall (the share of all real alerts that a method also raised) was \RES{rev_rules_r} for the rules, \RES{rev_qwen_r} for Qwen 3.8, \RES{rev_gemma_r} for Gemma 4 and \RES{rev_gate_r} for the gate; it cannot count conflicts that no method raised.
+
+None of the \RES{rev_gate_alerts} gate alerts was a misreading. The \RES{rev_gate_ad_right} that were wrong were errors of the record or the comparison, for example a 2.0-liter engine decoded as six cylinders, and a Cummins I6 decoded as eight. With so few real cases, the differences between the two models and the gate are not established; the difference from the rules is large.
+
+\begin{table*}[t]
+\caption{Every alert raised on the test set, judged by the author.}
+\label{tab:review}
+\centering\small
+\input{tables/review}
+\end{table*}
+
